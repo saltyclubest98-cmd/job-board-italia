@@ -1,14 +1,111 @@
 {
-  "last_updated": "2026-12-28 18:11 UTC",
-  "total": 1,
+  "last_updated": "2026-12-28 18:40 UTC",
+  "count": 15,
   "jobs": [
+    {
+      "title": "Director, Enterprise Sales (Italy)",
+      "company": "Datadog",
+      "location": "Rome, Italy",
+      "source": "Greenhouse",
+      "url": "https://careers.datadoghq.com/detail/8429681/?gh_jid=8429681"
+    },
+    {
+      "title": "Enterprise Sales Engineer - Italy",
+      "company": "Datadog",
+      "location": "Italy, Remote",
+      "source": "Greenhouse",
+      "url": "https://careers.datadoghq.com/detail/8485455/?gh_jid=8485455"
+    },
     {
       "title": "Associate Vendor Manager- fixed term contract (12 months)",
       "company": "Deliveroo",
       "location": "Milan, Italy",
-      "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8418990",
       "source": "Greenhouse",
-      "updated_at": "2026-12-17T08:20:16-05:00"
+      "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8418990"
+    },
+    {
+      "title": "Corporate Account Manager",
+      "company": "Deliveroo",
+      "location": "Milan, Italy",
+      "source": "Greenhouse",
+      "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8476112"
+    },
+    {
+      "title": "Country Manager - HOP",
+      "company": "Deliveroo",
+      "location": "Milan, Italy",
+      "source": "Greenhouse",
+      "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8491476"
+    },
+    {
+      "title": "Head of New Vertical, Italy – 3P (Grocery & Retail)",
+      "company": "Deliveroo",
+      "location": "Milan, Italy",
+      "source": "Greenhouse",
+      "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8489185"
+    },
+    {
+      "title": "Head of Public Policy, Italy",
+      "company": "Deliveroo",
+      "location": "Rome, Italy",
+      "source": "Greenhouse",
+      "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8206563"
+    },
+    {
+      "title": "Sales Team Lead - Central Italy",
+      "company": "Deliveroo",
+      "location": "Firenze, Italy",
+      "source": "Greenhouse",
+      "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8305796"
+    },
+    {
+      "title": "Senior Business Development Manager",
+      "company": "Deliveroo",
+      "location": "Rome, Italy",
+      "source": "Greenhouse",
+      "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8476620"
+    },
+    {
+      "title": "Associate Technical Services Engineer (Tues-Sat Shift)",
+      "company": "MongoDB",
+      "location": "Milan",
+      "source": "Greenhouse",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8258710"
+    },
+    {
+      "title": "Account Executive, Existing Business (Central Eastern Europe)",
+      "company": "Stripe",
+      "location": "Poland OR Romania OR Dublin",
+      "source": "Greenhouse",
+      "url": "https://stripe.com/jobs/search?gh_jid=8119697"
+    },
+    {
+      "title": "Account Executive, Italy Enterprise Grower",
+      "company": "Stripe",
+      "location": "Milan, Italy",
+      "source": "Greenhouse",
+      "url": "https://stripe.com/jobs/search?gh_jid=8421102"
+    },
+    {
+      "title": "Sales Manager, Enterprise CEE",
+      "company": "Stripe",
+      "location": "Poland OR Romania",
+      "source": "Greenhouse",
+      "url": "https://stripe.com/jobs/search?gh_jid=8176724"
+    },
+    {
+      "title": "Staff Product Manager, Mobile",
+      "company": "Stripe",
+      "location": "New York City, Toronto, Chicago, EMEA, or Remote",
+      "source": "Greenhouse",
+      "url": "https://stripe.com/jobs/search?gh_jid=8140438"
+    },
+    {
+      "title": "Strategic Account Executive, Existing Business (Central Eastern Europe)",
+      "company": "Stripe",
+      "location": "Poland OR Romania OR Dublin",
+      "source": "Greenhouse",
+      "url": "https://stripe.com/jobs/search?gh_jid=8332821"
     }
   ]
 }
