@@ -1,147 +1,143 @@
 import json
-import re
+import urllib.request
 from datetime import datetime, timezone
-from urllib.request import Request, urlopen
 
-# Configurazione: aziende con bacheche pubbliche gratuite (nessuna chiave API richiesta)
-# Puoi aggiungerne quante ne vuoi in futuro!
 GREENHOUSE_BOARDS = [
-    ("bending-spoons", "Bending Spoons"),
-    ("satispay", "Satispay"),
-    ("scalapay", "Scalapay"),
-    ("casavo", "Casavo"),
-    ("unobravo", "Unobravo"),
-    ("deliveroo", "Deliveroo"),
-    ("glovo", "Glovo"),
-    ("sumup", "SumUp"),
-    ("n26", "N26"),
-    ("klarna", "Klarna"),
+    ("Deliveroo", "deliveroo"),
+    ("Wise", "transferwise"),
+    ("Revolut", "revolut"),
+    ("Stripe", "stripe"),
+    ("Datadog", "datadog"),
+    ("Cloudflare", "cloudflare"),
+    ("MongoDB", "mongodb"),
+    ("HubSpot", "hubspot"),
+    ("Aiven", "aiven"),
+    ("Contentsquare", "contentsquare"),
 ]
 
 LEVER_BOARDS = [
-    ("qonto", "Qonto"),
-    ("contentful", "Contentful"),
-    ("miro", "Miro"),
+    ("Klarna", "klarna"),
+    ("Scalapay", "scalapay"),
+    ("Bending Spoons", "bendingspoons"),
+    ("Satispay", "satispay"),
+    ("Factorial", "factorial"),
+    ("Teamtailor", "teamtailor"),
+    ("Dockwa", "dockwa"),
+    ("Pennylane", "pennylane"),
 ]
 
-# Parole chiave per filtrare solo stage e ruoli junior / entry-level
-JUNIOR_KEYWORDS = [
-    r"\bstage\b",
-    r"\btirocinio\b",
-    r"\bintern\b",
-    r"\binternship\b",
-    r"\bjunior\b",
-    r"\bjr\.?\b",
-    r"\bentry[\s-]level\b",
-    r"\bgraduate\b",
-    r"\bapprendistato\b",
-    r"\bneo[\s-]?laureat",
-    r"\bassociate\b",
-    r"\btrainee\b",
+LOCATION_KEYWORDS = [
+    "italy",
+    "italia",
+    "milan",
+    "milano",
+    "rome",
+    "roma",
+    "turin",
+    "torino",
+    "bologna",
+    "florence",
+    "firenze",
+    "naples",
+    "napoli",
+    "remote - italy",
+    "remote, italy",
+    "emea",
+    "europe",
+    "eu remote",
+    "remote (eu)",
 ]
 
-# Parole chiave per tenere posizioni in Italia o da remoto (EU/EMEA/Global)
-ITALY_OR_REMOTE_KEYWORDS = [
-    r"\bitaly\b",
-    r"\bitalia\b",
-    r"\bmilan\b",
-    r"\bmilano\b",
-    r"\brome\b",
-    r"\broma\b",
-    r"\bturin\b",
-    r"\btorino\b",
-    r"\bbologna\b",
-    r"\bflorence\b",
-    r"\bfirenze\b",
-    r"\bnaples\b",
-    r"\bnapoli\b",
-    r"\bremote\b",
-    r"\bremoto\b",
-    r"\bemea\b",
-    r"\beurope\b",
-]
 
-def matches_any(text, patterns):
-    if not text:
-        return False
-    t = text.lower()
-    return any(re.search(p, t) for p in patterns)
-
-def fetch_json(url):
-    req = Request(url, headers={"User-Agent": "JobBoardItaliaBot/1.0"})
-    with urlopen(req, timeout=20) as resp:
+def fetch_json(url: str):
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; JobJetItaliaBot/1.0)"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
-def fetch_greenhouse(slug, company_name):
-    url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs"
-    jobs = []
-    try:
-        data = fetch_json(url)
-        for j in data.get("jobs", []):
-            title = j.get("title", "")
-            location = (j.get("location") or {}).get("name", "")
-            link = j.get("absolute_url", "")
-            if matches_any(title, JUNIOR_KEYWORDS) and matches_any(location, ITALY_OR_REMOTE_KEYWORDS):
-                jobs.append({
-                    "title": title.strip(),
-                    "company": company_name,
-                    "location": location.strip() or "N/D",
-                    "url": link,
-                    "source": "Greenhouse",
-                    "updated_at": j.get("updated_at", "")
-                })
-    except Exception as e:
-        print(f"[Greenhouse] {company_name} ({slug}) saltato: {e}")
-    return jobs
 
-def fetch_lever(slug, company_name):
-    url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
-    jobs = []
-    try:
-        data = fetch_json(url)
-        for j in data:
-            title = j.get("text", "")
-            location = (j.get("categories") or {}).get("location", "")
-            link = j.get("hostedUrl", "")
-            if matches_any(title, JUNIOR_KEYWORDS) and matches_any(location, ITALY_OR_REMOTE_KEYWORDS):
-                jobs.append({
-                    "title": title.strip(),
-                    "company": company_name,
-                    "location": location.strip() or "N/D",
-                    "url": link,
-                    "source": "Lever",
-                    "updated_at": ""
-                })
-    except Exception as e:
-        print(f"[Lever] {company_name} ({slug}) saltato: {e}")
-    return jobs
+def matches_location(loc: str) -> bool:
+    text = (loc or "").lower()
+    return any(k in text for k in LOCATION_KEYWORDS)
+
+
+def fetch_greenhouse():
+    results = []
+    for company, slug in GREENHOUSE_BOARDS:
+        url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs"
+        try:
+            data = fetch_json(url)
+            for item in data.get("jobs", []):
+                location = (item.get("location") or {}).get("name", "")
+                if matches_location(location):
+                    results.append(
+                        {
+                            "title": item.get("title", "").strip(),
+                            "company": company,
+                            "location": location.strip() or "Italia / Remote",
+                            "source": "Greenhouse",
+                            "url": item.get("absolute_url", ""),
+                        }
+                    )
+        except Exception as exc:
+            print(f"[Greenhouse] Errore su {company} ({slug}): {exc}")
+    return results
+
+
+def fetch_lever():
+    results = []
+    for company, slug in LEVER_BOARDS:
+        url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
+        try:
+            data = fetch_json(url)
+            if not isinstance(data, list):
+                continue
+            for item in data:
+                categories = item.get("categories") or {}
+                location = categories.get("location", "")
+                if matches_location(location):
+                    results.append(
+                        {
+                            "title": item.get("text", "").strip(),
+                            "company": company,
+                            "location": location.strip() or "Italia / Remote",
+                            "source": "Lever",
+                            "url": item.get("hostedUrl", ""),
+                        }
+                    )
+        except Exception as exc:
+            print(f"[Lever] Errore su {company} ({slug}): {exc}")
+    return results
+
 
 def main():
-    all_jobs = []
-    seen_urls = set()
+    jobs = []
+    jobs.extend(fetch_greenhouse())
+    jobs.extend(fetch_lever())
 
-    for slug, name in GREENHOUSE_BOARDS:
-        for job in fetch_greenhouse(slug, name):
-            if job["url"] and job["url"] not in seen_urls:
-                seen_urls.add(job["url"])
-                all_jobs.append(job)
+    seen = set()
+    unique_jobs = []
+    for job in jobs:
+        key = (job["title"].lower(), job["company"].lower(), job["url"].lower())
+        if job["title"] and job["url"] and key not in seen:
+            seen.add(key)
+            unique_jobs.append(job)
 
-    for slug, name in LEVER_BOARDS:
-        for job in fetch_lever(slug, name):
-            if job["url"] and job["url"] not in seen_urls:
-                seen_urls.add(job["url"])
-                all_jobs.append(job)
+    unique_jobs.sort(key=lambda x: (x["company"].lower(), x["title"].lower()))
 
     payload = {
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "total": len(all_jobs),
-        "jobs": all_jobs,
+        "count": len(unique_jobs),
+        "jobs": unique_jobs,
     }
 
     with open("offerte.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Fatto! Salvate {len(all_jobs)} offerte in offerte.json")
+    print(f"Salvati {len(unique_jobs)} annunci in offerte.json")
+
 
 if __name__ == "__main__":
     main()
